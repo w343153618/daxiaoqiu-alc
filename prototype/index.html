@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O/U Live Desk</title>
+<!-- PROTOTYPE (throwaway): four design styles of a Crown in-play over/under desk, 10 pages each.
+     Switch styles with ← → or the bottom bar; pages with keys 1–0. All data is simulated sample data. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=DM+Mono:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700;800&family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="v-terminal.css">
+<link rel="stylesheet" href="v-desk.css">
+<link rel="stylesheet" href="v-analyst.css">
+<link rel="stylesheet" href="v-pitch.css">
+<link rel="stylesheet" href="v-hybrid.css">
+</head>
+<body>
+<div id="app"><p style="padding:24px">Loading the O/U desk prototype…</p></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="ovl" hidden></div>
+<div id="protobar"></div>
+<script src="engine.js"></script>
+<script src="blocks.js"></script>
+<script src="v-terminal.js"></script>
+<script src="v-desk.js"></script>
+<script src="v-analyst.js"></script>
+<script src="v-pitch.js"></script>
+<script src="v-hybrid.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+/* Style E · Hybrid. Layout: key bar, match ticker, verdict bar + tiled panes | fixed price dock, status line. */
+html[data-v="hybrid"] {
+  --bg: #0a0e13; --panel: #10161d; --panel2: #161e27; --line: #243041; --line-soft: #19222d;
+  --fg: #dce4ec; --dim: #7f8c9a; --accent: #ffb020; --on-accent: #0a0e13;
+  --home: #4cc3ff; --away: #ff7aa8; --over: #ffb020; --under: #7fa6ff; --on-over: #0a0e13; --on-under: #0a0e13;
+  --c-red: #ff5257; --c-green: #33d17a; --warn: #ffd23f; --on-warn: #0a0e13; --grid: #1d2733;
+  --hl: rgba(255, 176, 32, 0.09); --sel: rgba(76, 195, 255, 0.14); --hover: rgba(255, 255, 255, 0.04); --pitch: #0f241c;
+  --font: 'Manrope', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace; --display: 'Manrope', 'PingFang SC', sans-serif;
+  --fs: 12.5px; --cell: 3px 7px; --radius: 6px;
+}
+.v-hybrid { display: flex; flex-direction: column; }
+.v-hybrid .t-keys button { font-weight: 600; }
+.v-hybrid .t-keys kbd { font-family: var(--mono); }
+.v-hybrid .t-brand { font-family: var(--mono); }
+.v-hybrid .h-live { color: var(--live); }
+.v-hybrid .p-ticker { position: static; padding: 5px max(10px, env(safe-area-inset-right, 0px)) 5px max(10px, env(safe-area-inset-left, 0px)); gap: 5px; background: var(--bg); }
+.v-hybrid .p-ticker button { font-size: 12px; padding: 2px 10px; background: var(--panel); font-family: var(--font); }
+.v-hybrid .p-ticker button em { font-family: var(--mono); font-size: 11.5px; }
+.h-shell { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: start; flex: 1; }
+.h-main { min-width: 0; padding: 8px 8px 8px max(8px, env(safe-area-inset-left, 0px)); }
+.h-vd { display: grid; grid-template-columns: minmax(12em, auto) minmax(0, 1fr) auto; gap: 4px 18px; align-items: start; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--dim); border-radius: var(--radius); padding: 8px 12px; margin-bottom: 8px; }
+.h-vd.v-pos { border-left-color: var(--up); }
+.h-vd.v-neg { border-left-color: var(--down); }
+.h-vd.v-warn { border-left-color: var(--warn); }
+.h-q { display: grid; gap: 1px; }
+.h-q b { font-size: 14px; }
+.h-q span:last-child { color: var(--dim); font-size: 12px; }
+.h-k { font-family: var(--mono); color: var(--on-accent); background: var(--accent); justify-self: start; padding: 0 6px; border-radius: 3px; font-weight: 700; font-size: 11px; }
+.h-v { display: grid; gap: 2px; }
+.h-v b { font-size: 15px; }
+.h-v span { color: var(--dim); }
+.h-r { grid-column: 1 / 3; gap: 3px; font-size: 12px; }
+.h-vd .t-n { grid-row: 1; grid-column: 3; }
+.v-hybrid .t-p { border-radius: var(--radius); overflow: hidden; }
+.v-hybrid .t-p > header { text-transform: none; letter-spacing: 0.02em; font-size: 12px; }
+.v-hybrid .t-pt { font-weight: 700; }
+.v-hybrid .d-dock { top: calc(34px + env(safe-area-inset-top, 0px)); height: calc(100vh - 34px - 56px); border-radius: 0; }
+.v-hybrid .d-line, .v-hybrid .d-ou span, .v-hybrid .d-teams b { font-family: var(--mono); }
+.v-hybrid .sb-sc { color: var(--accent); }
+@media (max-width: 1100px) {
+  .h-shell { grid-template-columns: minmax(0, 1fr); }
+  .v-hybrid .d-dock { position: static; height: auto; border-left: 0; border-top: 1px solid var(--line); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .h-vd { grid-template-columns: minmax(0, 1fr) auto; }
+  .h-v { grid-column: 1 / -1; }
+  .h-r { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .h-main { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+}

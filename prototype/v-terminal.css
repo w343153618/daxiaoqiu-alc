@@ -1,0 +1,55 @@
+/* Style A · Terminal. Layout: function-key bar, context line, 12-column tiled panes, status line. */
+html[data-v="terminal"] {
+  --bg: #07090b; --panel: #0c1013; --panel2: #12171b; --line: #24303a; --line-soft: #161e24;
+  --fg: #d3dbe0; --dim: #74838e; --accent: #ffb020; --on-accent: #07090b;
+  --home: #49c2ff; --away: #ff6fae; --over: #ffb020; --under: #8aa8ff; --on-over: #07090b; --on-under: #07090b;
+  --c-red: #ff4b4b; --c-green: #2fd27a; --warn: #ffd21f; --grid: #1c252c; --hl: rgba(255, 176, 32, 0.09); --sel: rgba(73, 194, 255, 0.14);
+  --font: 'JetBrains Mono', ui-monospace, Menlo, 'PingFang SC', 'Microsoft YaHei', monospace; --mono: var(--font); --display: var(--font);
+  --fs: 12px; --cell: 2px 6px; --radius: 0px;
+}
+.v-terminal { display: flex; flex-direction: column; }
+.t-top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; display: flex; align-items: stretch; background: var(--panel2); border-bottom: 1px solid var(--line); }
+.t-brand { padding: 7px 12px; font-weight: 800; letter-spacing: 0.1em; color: var(--accent); border-right: 1px solid var(--line); white-space: nowrap; }
+.t-brand b { color: var(--fg); }
+.t-keys { display: flex; flex: 1; overflow-x: auto; }
+.t-keys button { background: none; border: 0; border-right: 1px solid var(--line); color: var(--dim); padding: 7px 10px; cursor: pointer; letter-spacing: 0.05em; white-space: nowrap; }
+.t-keys button:hover { color: var(--fg); background: var(--hover); }
+.t-keys kbd { background: var(--line); color: var(--fg); padding: 0 5px; margin-right: 6px; }
+.t-keys button.on { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.t-keys button.on kbd { background: var(--on-accent); color: var(--accent); }
+.t-clock { padding: 7px 12px; white-space: nowrap; border-left: 1px solid var(--line); }
+.t-ctx { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--line); background: var(--bg); }
+.cx { padding: 5px 10px; border-right: 1px solid var(--line-soft); white-space: nowrap; }
+.cx i { font-style: normal; color: var(--dim); margin-right: 6px; font-size: 0.86em; letter-spacing: 0.05em; }
+.cx-m { color: var(--fg); }
+.cx-m i { color: var(--accent); }
+.t-sc { color: var(--accent); padding: 0 4px; }
+.t-title { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+.t-title b { color: var(--accent); letter-spacing: 0.06em; }
+.t-title span { color: var(--dim); }
+.t-n { margin-left: auto; background: none; border: 1px solid var(--line); color: var(--dim); padding: 1px 8px; cursor: pointer; }
+.t-main { padding: 6px max(6px, env(safe-area-inset-right, 0px)) 6px max(6px, env(safe-area-inset-left, 0px)); flex: 1; }
+@media (max-width: 760px) { .t-main { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); } }
+.t-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; align-items: start; }
+.s-12 { grid-column: span 12; } .s-8 { grid-column: span 8; } .s-7 { grid-column: span 7; } .s-6 { grid-column: span 6; }
+.s-5 { grid-column: span 5; } .s-4 { grid-column: span 4; } .s-3 { grid-column: span 3; }
+.t-p { background: var(--panel); border: 1px solid var(--line); min-width: 0; }
+.t-p > header { display: flex; justify-content: space-between; gap: 8px; background: var(--panel2); border-bottom: 1px solid var(--line); padding: 3px 8px; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.88em; }
+.t-pt { color: var(--accent); font-weight: 700; }
+.t-p > header em { color: var(--dim); font-style: normal; white-space: nowrap; }
+.t-b { padding: 6px 8px; }
+.t-sub { margin: 0 0 4px; color: var(--dim); }
+.t-tall .tw { max-height: 46vh; overflow: auto; }
+.t-tall .tb thead th { position: sticky; top: 0; background: var(--panel); z-index: 1; }
+.t-status { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 5px 10px; border-top: 1px solid var(--line); background: var(--panel2); color: var(--fg); font-size: 0.92em; }
+.v-terminal .sb-sc { color: var(--accent); }
+.v-terminal .chip { border-radius: 0; }
+@media (max-width: 1100px) {
+  .s-3, .s-4, .s-5 { grid-column: span 6; } .s-7, .s-8 { grid-column: span 12; }
+}
+@media (max-width: 760px) {
+  .t-grid > * { grid-column: 1 / -1; }
+  .t-top { flex-wrap: wrap; }
+  .t-keys { order: 3; flex-basis: 100%; border-top: 1px solid var(--line); }
+  .t-clock { margin-left: auto; }
+}
